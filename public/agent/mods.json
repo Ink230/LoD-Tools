@@ -16,9 +16,9 @@
       "latestReleaseCompatibility": "RB3",
       "releases": [
         {
-          "version": "2.3.0",
+          "version": "2.4.1",
           "compatibility": "RB3",
-          "url": "https://github.com/Legend-of-Dragoon-Modding/sc-dragoon-modifier/releases/tag/v2.3.0"
+          "url": "https://github.com/Legend-of-Dragoon-Modding/sc-dragoon-modifier/releases/tag/v2.4.1"
         }
       ],
       "tags": [
@@ -28,9 +28,9 @@
       "pageUrl": "https://dragoonmods.com/mods#mod-dragoon-modifier",
       "zipEligible": true,
       "cachedDownload": {
-        "releaseUrl": "https://github.com/Legend-of-Dragoon-Modding/sc-dragoon-modifier/releases/tag/v2.3.0",
-        "filename": "SC-DragoonModifier-v2.3.0.zip",
-        "sha256": "c7bda86f85794aee8340fd9f41a3ed23213fc573956f1a720e79b29235b56020"
+        "releaseUrl": "https://github.com/Legend-of-Dragoon-Modding/sc-dragoon-modifier/releases/tag/v2.4.1",
+        "filename": "SC-DragoonModifier-v2.4.1.zip",
+        "sha256": "a8fe86535ad18a1bb38e1ec4ff21a5d551fe7cfc150417737dd001c656cd06e6"
       }
     },
     {
@@ -42,13 +42,18 @@
           "url": "https://github.com/Ink230"
         }
       ],
-      "description": "Randomizes characters, monsters, shops, and battle stages. Includes configurable gameplay rules and quality-of-life options.",
+      "description": "Randomizes characters, monsters, shops, and battle stages. Includes seeded story recruitment, configurable gameplay rules, and quality-of-life options.",
       "section": "developer",
       "releases": [
         {
-          "version": "0.4.18",
+          "version": "0.4.19",
           "compatibility": "RB3",
-          "url": "https://github.com/Ink230/irongoon/releases/tag/v0.4.18"
+          "url": "https://github.com/Ink230/irongoon/releases/tag/v0.4.19"
+        },
+        {
+          "version": "0.4.20",
+          "compatibility": "Latest SC",
+          "url": "https://github.com/Ink230/irongoon/releases/tag/irongoon-latest"
         },
         {
           "version": "0.5.1",
@@ -56,7 +61,7 @@
           "url": "https://github.com/Ink230/irongoon/releases/tag/irongoon-future"
         }
       ],
-      "releaseNote": "v0.4.18 supports SC RB3. v0.5.1 requires the SC build included with its release download.",
+      "releaseNote": "v0.4.19 supports SC 3.0.0 (RB3). v0.5.1 requires the SC build included with its release download.",
       "tags": [
         "Full Campaign",
         "Randomizer",
@@ -69,9 +74,9 @@
       "pageUrl": "https://dragoonmods.com/mods#mod-irongoon",
       "zipEligible": true,
       "cachedDownload": {
-        "releaseUrl": "https://github.com/Ink230/irongoon/releases/tag/v0.4.18",
-        "filename": "irongoon-v0.4.18.zip",
-        "sha256": "fcea9495d1589db68f1e31cc88b2b77c1ddb6ee9cb0272f51ca98371b25dcacd"
+        "releaseUrl": "https://github.com/Ink230/irongoon/releases/tag/v0.4.19",
+        "filename": "irongoon-v0.4.19.zip",
+        "sha256": "2f0f54a5641bb0f17c4298442d7bfb1c5b6234ee7520437dc81f52fb5d0ff825"
       }
     },
     {
@@ -121,9 +126,9 @@
       "description": "Lloyd joins your party as a playable character with full additions and dspells.",
       "releases": [
         {
-          "version": "1.0.1",
+          "version": "1.0.2",
           "compatibility": "RB3",
-          "url": "https://github.com/Zychronix/lloyd_mod/releases/tag/v1.0.1"
+          "url": "https://github.com/Zychronix/lloyd_mod/releases/tag/v1.0.2"
         }
       ],
       "tags": [
@@ -135,9 +140,9 @@
       "pageUrl": "https://dragoonmods.com/mods#mod-lloyd",
       "zipEligible": true,
       "cachedDownload": {
-        "releaseUrl": "https://github.com/Zychronix/lloyd_mod/releases/tag/v1.0.1",
-        "filename": "lloyd-mod-v1.0.1.zip",
-        "sha256": "db75f98c293b9661f492e212a1bc35d28681c685d2970b8696e5ab7fc160d913"
+        "releaseUrl": "https://github.com/Zychronix/lloyd_mod/releases/tag/v1.0.2",
+        "filename": "lloyd-mod-v1.0.2.zip",
+        "sha256": "40696d91aa3026112c208f504d25e45c6f78cf9d79bf21ecd34751f1f820d329"
       }
     },
     {
@@ -219,9 +224,9 @@
       "description": "Connects The Legend of Dragoon to Archipelago multiworld games through the Archipelagoon mod. Includes a setup guide.",
       "releases": [
         {
-          "version": "2.0.9",
+          "version": "2.0.10",
           "compatibility": "RB3",
-          "url": "https://github.com/pkolb-dev/Archipelagoon/releases/tag/v2.0.9"
+          "url": "https://github.com/pkolb-dev/Archipelagoon/releases/tag/v2.0.10"
         }
       ],
       "tags": [
@@ -237,9 +242,9 @@
       "pageUrl": "https://dragoonmods.com/mods#mod-archipelago",
       "zipEligible": true,
       "cachedDownload": {
-        "releaseUrl": "https://github.com/pkolb-dev/Archipelagoon/releases/tag/v2.0.9",
+        "releaseUrl": "https://github.com/pkolb-dev/Archipelagoon/releases/tag/v2.0.10",
         "filename": "archipelagoon.zip",
-        "sha256": "c5247cc052aac56f2d99c733af5f439a4fb57b992c353dcaaab170f5ae5800bd"
+        "sha256": "0bc803e3d52894b878ce07a657c2e516f910539b090410ead62ba0f112f05472"
       }
     },
     {
@@ -308,7 +313,7 @@
         {
           "version": "1.5.0",
           "compatibility": "RB3",
-          "url": "https://github.com/DennytXVII/BattleRewardsMod/releases"
+          "url": "https://github.com/DennytXVII/BattleRewardsMod/releases/tag/v1.5.0"
         }
       ],
       "tags": [

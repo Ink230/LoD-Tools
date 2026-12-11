@@ -12,7 +12,7 @@ Authors: [Zychronix](https://github.com/Zychronix)
 
 Tags: Full Campaign
 
-- RB3: 2.3.0 [release](https://github.com/Legend-of-Dragoon-Modding/sc-dragoon-modifier/releases/tag/v2.3.0)
+- RB3: 2.4.1 [release](https://github.com/Legend-of-Dragoon-Modding/sc-dragoon-modifier/releases/tag/v2.4.1)
 
 Combined ZIP eligible at build time: true
 
@@ -22,13 +22,14 @@ Combined ZIP eligible at build time: true
 
 ID: irongoon
 
-Randomizes characters, monsters, shops, and battle stages. Includes configurable gameplay rules and quality-of-life options.
+Randomizes characters, monsters, shops, and battle stages. Includes seeded story recruitment, configurable gameplay rules, and quality-of-life options.
 
 Authors: [Ink](https://github.com/Ink230)
 
 Tags: Full Campaign, Randomizer, QoL Minor, Extension
 
-- RB3: 0.4.18 [release](https://github.com/Ink230/irongoon/releases/tag/v0.4.18)
+- RB3: 0.4.19 [release](https://github.com/Ink230/irongoon/releases/tag/v0.4.19)
+- Latest SC: 0.4.20 [release](https://github.com/Ink230/irongoon/releases/tag/irongoon-latest)
 - Special build: 0.5.1 [release](https://github.com/Ink230/irongoon/releases/tag/irongoon-future)
 
 Combined ZIP eligible at build time: true
@@ -61,7 +62,7 @@ Authors: [Zychronix](https://github.com/Zychronix)
 
 Tags: QoL Major, Extension, Character
 
-- RB3: 1.0.1 [release](https://github.com/Zychronix/lloyd_mod/releases/tag/v1.0.1)
+- RB3: 1.0.2 [release](https://github.com/Zychronix/lloyd_mod/releases/tag/v1.0.2)
 
 Combined ZIP eligible at build time: true
 
@@ -109,7 +110,7 @@ Authors: [pkolb-dev](https://github.com/pkolb-dev)
 
 Tags: Randomizer
 
-- RB3: 2.0.9 [release](https://github.com/pkolb-dev/Archipelagoon/releases/tag/v2.0.9)
+- RB3: 2.0.10 [release](https://github.com/pkolb-dev/Archipelagoon/releases/tag/v2.0.10)
 
 Combined ZIP eligible at build time: true
 
@@ -157,7 +158,7 @@ Authors: [DennytXVII](https://github.com/DennytXVII)
 
 Tags: QoL Minor
 
-- RB3: 1.5.0 [release](https://github.com/DennytXVII/BattleRewardsMod/releases)
+- RB3: 1.5.0 [release](https://github.com/DennytXVII/BattleRewardsMod/releases/tag/v1.5.0)
 
 Combined ZIP eligible at build time: true
 

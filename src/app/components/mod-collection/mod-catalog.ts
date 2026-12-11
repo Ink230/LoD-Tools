@@ -45,7 +45,7 @@ export const MOD_CATALOG: readonly ModListing[] = [
     id: 'dragoon-modifier', name: 'Dragoon Modifier', authors: [ZYCHRONIX], section: 'developer',
     description: 'Configures stats, rewards, shop prices, and additions. Includes difficulty presets.',
     latestReleaseCompatibility: 'RB3',
-    releases: [{ version: '2.3.0', compatibility: 'RB3', url: 'https://github.com/Legend-of-Dragoon-Modding/sc-dragoon-modifier/releases/tag/v2.3.0' }],
+    releases: [{ version: '2.4.1', compatibility: 'RB3', url: 'https://github.com/Legend-of-Dragoon-Modding/sc-dragoon-modifier/releases/tag/v2.4.1' }],
     tags: ['Full Campaign'],
     infoUrl: 'https://github.com/Legend-of-Dragoon-Modding/sc-dragoon-modifier',
   },
@@ -53,13 +53,14 @@ export const MOD_CATALOG: readonly ModListing[] = [
     id: 'irongoon',
     name: 'Irongoon',
     authors: [INK],
-    description: 'Randomizes characters, monsters, shops, and battle stages. Includes configurable gameplay rules and quality-of-life options.',
+    description: 'Randomizes characters, monsters, shops, and battle stages. Includes seeded story recruitment, configurable gameplay rules, and quality-of-life options.',
     section: 'developer',
     releases: [
-      { version: '0.4.18', compatibility: 'RB3', url: 'https://github.com/Ink230/irongoon/releases/tag/v0.4.18' },
+      { version: '0.4.19', compatibility: 'RB3', url: 'https://github.com/Ink230/irongoon/releases/tag/v0.4.19' },
+      { version: '0.4.20', compatibility: 'Latest SC', url: 'https://github.com/Ink230/irongoon/releases/tag/irongoon-latest' },
       { version: '0.5.1', compatibility: 'Special build', url: 'https://github.com/Ink230/irongoon/releases/tag/irongoon-future' },
     ],
-    releaseNote: 'v0.4.18 supports SC RB3. v0.5.1 requires the SC build included with its release download.',
+    releaseNote: 'v0.4.19 supports SC 3.0.0 (RB3). v0.5.1 requires the SC build included with its release download.',
     tags: ['Full Campaign', 'Randomizer', 'QoL Minor', 'Extension'],
     infoUrl: 'https://github.com/Ink230/irongoon',
     configureUrl: '/mods/irongoon',
@@ -74,7 +75,7 @@ export const MOD_CATALOG: readonly ModListing[] = [
   {
     id: 'lloyd', name: 'Lloyd Mod', authors: [ZYCHRONIX], section: 'developer',
     description: 'Lloyd joins your party as a playable character with full additions and dspells.',
-    releases: [{ version: '1.0.1', compatibility: 'RB3', url: 'https://github.com/Zychronix/lloyd_mod/releases/tag/v1.0.1' }],
+    releases: [{ version: '1.0.2', compatibility: 'RB3', url: 'https://github.com/Zychronix/lloyd_mod/releases/tag/v1.0.2' }],
     tags: ['QoL Major', 'Extension', 'Character'], infoUrl: 'https://github.com/Zychronix/lloyd_mod',
   },
   {
@@ -93,7 +94,7 @@ export const MOD_CATALOG: readonly ModListing[] = [
   {
     id: 'archipelago', name: 'Archipelago', authors: [{ name: 'pkolb-dev', url: 'https://github.com/pkolb-dev' }], section: 'top-rated',
     description: 'Connects The Legend of Dragoon to Archipelago multiworld games through the Archipelagoon mod. Includes a setup guide.',
-    releases: [{ version: '2.0.9', compatibility: 'RB3', url: 'https://github.com/pkolb-dev/Archipelagoon/releases/tag/v2.0.9' }],
+    releases: [{ version: '2.0.10', compatibility: 'RB3', url: 'https://github.com/pkolb-dev/Archipelagoon/releases/tag/v2.0.10' }],
     tags: ['Randomizer'], infoUrl: 'https://github.com/pkolb-dev/Archipelago',
     links: [{ label: 'Setup guide', url: 'https://github.com/pkolb-dev/Archipelago/blob/main/worlds/legend_of_dragoon/docs/en_setup.md' }],
   },
@@ -115,7 +116,7 @@ export const MOD_CATALOG: readonly ModListing[] = [
   {
     id: 'battle-rewards', name: 'Battle Rewards', authors: [{ name: 'DennytXVII', url: 'https://github.com/DennytXVII' }], section: 'top-rated',
     description: 'Configures multipliers for gold and experience earned from battles.',
-    releases: [{ version: '1.5.0', compatibility: 'RB3', url: 'https://github.com/DennytXVII/BattleRewardsMod/releases' }],
+    releases: [{ version: '1.5.0', compatibility: 'RB3', url: 'https://github.com/DennytXVII/BattleRewardsMod/releases/tag/v1.5.0' }],
     tags: ['QoL Minor'], infoUrl: 'https://github.com/DennytXVII/BattleRewardsMod',
   },
 

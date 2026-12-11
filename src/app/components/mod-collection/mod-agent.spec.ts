@@ -52,7 +52,7 @@ describe('mod agent actions and shareable state', () => {
     expect(() => component.setAgentSelection({ ids: [] })).toThrow('Wait');
     component.downloading.set(false);
     releases.catalog.update(mods => mods.map(mod => mod.id !== 'irongoon' ? mod : applyLatestRelease(mod, {
-      html_url: 'https://github.com/Ink230/irongoon/releases/tag/v0.4.19', tag_name: 'v0.4.19', draft: false, prerelease: false,
+      html_url: 'https://github.com/Ink230/irongoon/releases/tag/v0.4.21', tag_name: 'v0.4.21', draft: false, prerelease: false,
     })));
     expect(() => component.setAgentSelection({ ids: ['irongoon'] })).toThrow('uncached');
     expect(component.selected().size).toBe(0);

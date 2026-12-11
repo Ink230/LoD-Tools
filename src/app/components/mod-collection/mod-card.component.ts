@@ -18,6 +18,9 @@ export class ModCardComponent {
   readonly downloadPending = input(false);
   readonly selectionTitle = input('No combined download available');
   readonly selectionChange = output<boolean>();
-  readonly visibleReleases = computed(() => this.mod().releases.slice(0, this.mod().section === 'developer' ? 2 : 1));
+  readonly visibleReleases = computed(() => {
+    const { section, releases } = this.mod();
+    return section === 'developer' ? releases : releases.slice(0, 1);
+  });
   readonly compatibility = computed(() => this.mod().section === 'tools' ? 'Asset tool' : this.mod().releases[0]?.compatibility ?? 'Check compatibility');
 }
