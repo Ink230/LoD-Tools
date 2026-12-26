@@ -95,6 +95,7 @@ Authors: [Icarus](https://github.com/avionanx)
 Tags: QoL Minor
 
 - RB3: 1.5 [release](https://github.com/avionanx/Stardust-Indicators/releases/tag/v1.5)
+- Latest SC: 1.6 [release](https://github.com/avionanx/Stardust-Indicators/releases/tag/v1.6)
 
 Combined ZIP eligible at build time: true
 
@@ -110,7 +111,7 @@ Authors: [pkolb-dev](https://github.com/pkolb-dev)
 
 Tags: Randomizer
 
-- RB3: 2.0.10 [release](https://github.com/pkolb-dev/Archipelagoon/releases/tag/v2.0.10)
+- RB3: 2.0.11 [release](https://github.com/pkolb-dev/Archipelagoon/releases/tag/v2.0.11)
 
 Combined ZIP eligible at build time: true
 

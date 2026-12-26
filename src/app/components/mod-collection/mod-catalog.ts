@@ -88,13 +88,17 @@ export const MOD_CATALOG: readonly ModListing[] = [
   {
     id: 'stardust-indicators', name: 'Stardust Indicators', authors: [ICARUS], section: 'developer',
     description: 'Adds a sparkle effect to Stardust locations.',
-    releases: [{ version: '1.5', compatibility: 'RB3', url: 'https://github.com/avionanx/Stardust-Indicators/releases/tag/v1.5' }],
+    releases: [
+      { version: '1.5', compatibility: 'RB3', url: 'https://github.com/avionanx/Stardust-Indicators/releases/tag/v1.5' },
+      { version: '1.6', compatibility: 'Latest SC', url: 'https://github.com/avionanx/Stardust-Indicators/releases/tag/v1.6' },
+    ],
+    releaseNote: 'The combined ZIP includes v1.5 for RB3. Download v1.6 separately for the latest SC development build.',
     tags: ['QoL Minor'], infoUrl: 'https://github.com/avionanx/Stardust-Indicators',
   },
   {
     id: 'archipelago', name: 'Archipelago', authors: [{ name: 'pkolb-dev', url: 'https://github.com/pkolb-dev' }], section: 'top-rated',
     description: 'Connects The Legend of Dragoon to Archipelago multiworld games through the Archipelagoon mod. Includes a setup guide.',
-    releases: [{ version: '2.0.10', compatibility: 'RB3', url: 'https://github.com/pkolb-dev/Archipelagoon/releases/tag/v2.0.10' }],
+    releases: [{ version: '2.0.11', compatibility: 'RB3', url: 'https://github.com/pkolb-dev/Archipelagoon/releases/tag/v2.0.11' }],
     tags: ['Randomizer'], infoUrl: 'https://github.com/pkolb-dev/Archipelago',
     links: [{ label: 'Setup guide', url: 'https://github.com/pkolb-dev/Archipelago/blob/main/worlds/legend_of_dragoon/docs/en_setup.md' }],
   },

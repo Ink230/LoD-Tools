@@ -197,8 +197,14 @@
           "version": "1.5",
           "compatibility": "RB3",
           "url": "https://github.com/avionanx/Stardust-Indicators/releases/tag/v1.5"
+        },
+        {
+          "version": "1.6",
+          "compatibility": "Latest SC",
+          "url": "https://github.com/avionanx/Stardust-Indicators/releases/tag/v1.6"
         }
       ],
+      "releaseNote": "The combined ZIP includes v1.5 for RB3. Download v1.6 separately for the latest SC development build.",
       "tags": [
         "QoL Minor"
       ],
@@ -224,9 +230,9 @@
       "description": "Connects The Legend of Dragoon to Archipelago multiworld games through the Archipelagoon mod. Includes a setup guide.",
       "releases": [
         {
-          "version": "2.0.10",
+          "version": "2.0.11",
           "compatibility": "RB3",
-          "url": "https://github.com/pkolb-dev/Archipelagoon/releases/tag/v2.0.10"
+          "url": "https://github.com/pkolb-dev/Archipelagoon/releases/tag/v2.0.11"
         }
       ],
       "tags": [
@@ -242,9 +248,9 @@
       "pageUrl": "https://dragoonmods.com/mods#mod-archipelago",
       "zipEligible": true,
       "cachedDownload": {
-        "releaseUrl": "https://github.com/pkolb-dev/Archipelagoon/releases/tag/v2.0.10",
+        "releaseUrl": "https://github.com/pkolb-dev/Archipelagoon/releases/tag/v2.0.11",
         "filename": "archipelagoon.zip",
-        "sha256": "0bc803e3d52894b878ce07a657c2e516f910539b090410ead62ba0f112f05472"
+        "sha256": "c45d3550f1852ab03ad17751a91123368c81d5c6fd3e3f5bc97a5d0ba87f2379"
       }
     },
     {
