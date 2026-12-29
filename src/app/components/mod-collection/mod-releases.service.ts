@@ -60,7 +60,8 @@ export function applyLatestRelease(mod: ModListing, value: unknown): ModListing 
     compatibility: mod.section === 'tools' ? undefined : known?.compatibility || mod.latestReleaseCompatibility || (explicitRb3 ? 'RB3' : 'Check compatibility'),
   };
   const previous = mod.releases[0];
-  const remaining = mod.releases.filter(item => item.url !== latest.url && (item.compatibility === 'Special build' || latest.compatibility === 'Special build'));
+  const remaining = mod.releases.filter(item => item.url !== latest.url && (
+    (mod.id === 'irongoon' && item.url?.includes('/releases/tag/irongoon-')) || item.compatibility === 'Special build' || latest.compatibility === 'Special build'));
   // Keep notes about separately maintained special builds, without carrying an
   // old primary version's compatibility claim onto the newly published release
   // unless the catalog explicitly certifies compatibility for future releases.

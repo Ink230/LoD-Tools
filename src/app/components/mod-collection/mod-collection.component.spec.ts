@@ -215,11 +215,12 @@ describe('mod collection controls', () => {
     const irongoon = page.querySelector('#mod-irongoon').closest('article');
     expect([...irongoon.querySelectorAll<HTMLAnchorElement>('a.release')].map(link => link.getAttribute('href'))).toEqual([
       'https://github.com/Ink230/irongoon/releases/tag/v0.4.19',
+      'https://github.com/Ink230/irongoon/releases/tag/irongoon-rb3',
       'https://github.com/Ink230/irongoon/releases/tag/irongoon-latest',
       'https://github.com/Ink230/irongoon/releases/tag/irongoon-future',
     ]);
     expect(irongoon.querySelector('.identity .compatibility').textContent).toBe('RB3');
-    expect(irongoon.querySelector('a[href="/mods/irongoon"]').textContent).toContain('Configure v0.5.1');
+    expect(irongoon.querySelector('a[href="/mods/irongoon"]').textContent).toContain('Configure Irongoon');
     expect([...irongoon.querySelectorAll('.tags li')].map(tag => tag.textContent)).toEqual(['Full Campaign', 'Randomizer', 'QoL Minor', 'Extension']);
     expect(page.querySelector('a[href="https://github.com/avionanx"]').textContent).toBe('Icarus');
     expect(page.querySelector('a[href="https://ko-fi.com/monoxide"]').textContent).toBe('LordMonoxide');

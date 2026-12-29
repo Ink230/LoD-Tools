@@ -100,9 +100,9 @@ describe('live mod releases', () => {
     expect(service.loading()).toBe(false);
     const updated = service.catalog().find(mod => mod.id === 'irongoon');
     expect(updated.releases[0]).toEqual({ version: '0.4.21', compatibility: 'RB3', url: newRelease.html_url });
-    expect(updated.releases[1]).toEqual(irongoon.releases.find(release => release.compatibility === 'Special build'));
+    expect(updated.releases.slice(1)).toEqual(irongoon.releases.slice(1));
     expect(updated.releaseNote).not.toContain('v0.4.19');
-    expect(updated.releaseNote).toContain('v0.5.1 requires');
+    expect(updated.releaseNote).toContain('v0.6.0 requires');
     expect(irongoon.releases[0].version).toBe('0.4.19');
     const callCount = fetchRelease.mock.calls.length;
     await service.refresh(fetchRelease);

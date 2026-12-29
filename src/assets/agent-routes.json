@@ -1,6 +1,6 @@
 [
   { "path": "/mods", "title": "Mods", "description": "Find Severed Chains mods, compatibility, releases and installation help" },
-  { "path": "/mods/irongoon", "title": "Irongoon configuration", "description": "Configure Irongoon v0.5.1; requires the special SC build linked on the mod card" },
+  { "path": "/mods/irongoon", "title": "Irongoon configuration", "description": "Configure Irongoon for RB3, official SC main or the experimental Future bundle" },
   { "path": "/data/summary", "title": "Game data summary", "description": "Character stats and links to game data tables" },
   { "path": "/data/character/dart", "title": "Character data", "description": "Character stats, additions and Dragoon data; replace dart with another character name" },
   { "path": "/data/character-comparison", "title": "Character comparison", "description": "Compare character stats" },

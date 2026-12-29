@@ -29,8 +29,9 @@ Authors: [Ink](https://github.com/Ink230)
 Tags: Full Campaign, Randomizer, QoL Minor, Extension
 
 - RB3: 0.4.19 [release](https://github.com/Ink230/irongoon/releases/tag/v0.4.19)
-- Latest SC: 0.4.20 [release](https://github.com/Ink230/irongoon/releases/tag/irongoon-latest)
-- Special build: 0.5.1 [release](https://github.com/Ink230/irongoon/releases/tag/irongoon-future)
+- RB3: 0.4.20 [release](https://github.com/Ink230/irongoon/releases/tag/irongoon-rb3)
+- Latest SC: 0.5.1 [release](https://github.com/Ink230/irongoon/releases/tag/irongoon-latest)
+- Special build: 0.6.0 [release](https://github.com/Ink230/irongoon/releases/tag/irongoon-future)
 
 Combined ZIP eligible at build time: true
 

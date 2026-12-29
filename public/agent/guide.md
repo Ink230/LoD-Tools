@@ -5,7 +5,7 @@ Public information is available without JavaScript, accounts or API keys. Start 
 ## Browser navigation
 
 - [Mods](/mods): Find Severed Chains mods, compatibility, releases and installation help
-- [Irongoon configuration](/mods/irongoon): Configure Irongoon v0.5.1; requires the special SC build linked on the mod card
+- [Irongoon configuration](/mods/irongoon): Configure Irongoon for RB3, official SC main or the experimental Future bundle
 - [Game data summary](/data/summary): Character stats and links to game data tables
 - [Character data](/data/character/dart): Character stats, additions and Dragoon data; replace dart with another character name
 - [Character comparison](/data/character-comparison): Compare character stats

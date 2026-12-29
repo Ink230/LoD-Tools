@@ -15,7 +15,7 @@
     {
       "path": "/mods/irongoon",
       "title": "Irongoon configuration",
-      "description": "Configure Irongoon v0.5.1; requires the special SC build linked on the mod card"
+      "description": "Configure Irongoon for RB3, official SC main or the experimental Future bundle"
     },
     {
       "path": "/data/summary",
