@@ -46,27 +46,21 @@
       "section": "developer",
       "releases": [
         {
-          "version": "0.4.19",
-          "compatibility": "RB3",
-          "url": "https://github.com/Ink230/irongoon/releases/tag/v0.4.19"
-        },
-        {
           "version": "0.4.20",
           "compatibility": "RB3",
-          "url": "https://github.com/Ink230/irongoon/releases/tag/irongoon-rb3"
+          "url": "https://github.com/Ink230/irongoon/releases/tag/v0.4.20"
         },
         {
           "version": "0.5.1",
           "compatibility": "Latest SC",
-          "url": "https://github.com/Ink230/irongoon/releases/tag/irongoon-latest"
+          "url": "https://github.com/Ink230/irongoon/releases/tag/v0.5.1"
         },
         {
           "version": "0.6.0",
-          "compatibility": "Special build",
+          "compatibility": "Future",
           "url": "https://github.com/Ink230/irongoon/releases/tag/irongoon-future"
         }
       ],
-      "releaseNote": "v0.4.19 supports SC 3.0.0 (RB3). Rolling builds target RB3 (0.4.20) and official SC main (0.5.1). Future v0.6.0 requires its bundled spike engine.",
       "tags": [
         "Full Campaign",
         "Randomizer",
@@ -79,9 +73,9 @@
       "pageUrl": "https://dragoonmods.com/mods#mod-irongoon",
       "zipEligible": true,
       "cachedDownload": {
-        "releaseUrl": "https://github.com/Ink230/irongoon/releases/tag/v0.4.19",
-        "filename": "irongoon-v0.4.19.zip",
-        "sha256": "2f0f54a5641bb0f17c4298442d7bfb1c5b6234ee7520437dc81f52fb5d0ff825"
+        "releaseUrl": "https://github.com/Ink230/irongoon/releases/tag/v0.4.20",
+        "filename": "irongoon-v0.4.20.zip",
+        "sha256": "5c20894b54f71401aa9c69eaa140363d06bfa654666b3cc0f33ca92a610d9058"
       }
     },
     {

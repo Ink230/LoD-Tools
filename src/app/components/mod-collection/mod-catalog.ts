@@ -3,7 +3,7 @@ export interface ModAuthor {
   readonly url: string;
 }
 
-export type ScCompatibility = 'Latest SC' | 'RB3' | 'Special build' | 'Check compatibility';
+export type ScCompatibility = 'Latest SC' | 'RB3' | 'Future' | 'Check compatibility';
 export type ModTag = 'Full Campaign' | 'Randomizer' | 'QoL Minor' | 'Extension' | 'QoL Major' | 'Graphics' | 'Character';
 
 export interface ModRelease {
@@ -56,12 +56,10 @@ export const MOD_CATALOG: readonly ModListing[] = [
     description: 'Randomizes characters, monsters, shops, and battle stages. Includes seeded story recruitment, configurable gameplay rules, and quality-of-life options.',
     section: 'developer',
     releases: [
-      { version: '0.4.19', compatibility: 'RB3', url: 'https://github.com/Ink230/irongoon/releases/tag/v0.4.19' },
-      { version: '0.4.20', compatibility: 'RB3', url: 'https://github.com/Ink230/irongoon/releases/tag/irongoon-rb3' },
-      { version: '0.5.1', compatibility: 'Latest SC', url: 'https://github.com/Ink230/irongoon/releases/tag/irongoon-latest' },
-      { version: '0.6.0', compatibility: 'Special build', url: 'https://github.com/Ink230/irongoon/releases/tag/irongoon-future' },
+      { version: '0.4.20', compatibility: 'RB3', url: 'https://github.com/Ink230/irongoon/releases/tag/v0.4.20' },
+      { version: '0.5.1', compatibility: 'Latest SC', url: 'https://github.com/Ink230/irongoon/releases/tag/v0.5.1' },
+      { version: '0.6.0', compatibility: 'Future', url: 'https://github.com/Ink230/irongoon/releases/tag/irongoon-future' },
     ],
-    releaseNote: 'v0.4.19 supports SC 3.0.0 (RB3). Rolling builds target RB3 (0.4.20) and official SC main (0.5.1). Future v0.6.0 requires its bundled spike engine.',
     tags: ['Full Campaign', 'Randomizer', 'QoL Minor', 'Extension'],
     infoUrl: 'https://github.com/Ink230/irongoon',
     configureUrl: '/mods/irongoon',

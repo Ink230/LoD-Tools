@@ -61,7 +61,7 @@ describe('mod collection controls', () => {
     expect(card.querySelector('a.release')?.textContent).toContain('v0.4.21');
     expect(card.querySelector<HTMLInputElement>('input[type="checkbox"]').disabled).toBe(true);
     expect(card.querySelector<HTMLInputElement>('input[type="checkbox"]').checked).toBe(false);
-    expect(card.textContent).toContain('not available in the combined ZIP yet');
+    expect(card.textContent).toContain('Separate download only.');
     expect(card.textContent).not.toContain('v0.4.19 supports SC 3.0.0');
     expect(fixture.componentInstance.selected().size).toBe(0);
     expect(page.querySelector<HTMLButtonElement>('[aria-label="Download Mods"]').disabled).toBe(true);
@@ -192,7 +192,7 @@ describe('mod collection controls', () => {
     ]);
     expect(page.querySelector('.section-heading .count')).toBeNull();
 
-    await chooseVersion('Special build');
+    await chooseVersion('Future');
     expect(page.querySelectorAll('app-mod-card')).toHaveLength(1);
     expect(page.querySelector('app-mod-card h3')?.textContent).toBe('Irongoon');
 
@@ -214,9 +214,8 @@ describe('mod collection controls', () => {
     const page = fixture.nativeElement as HTMLElement;
     const irongoon = page.querySelector('#mod-irongoon').closest('article');
     expect([...irongoon.querySelectorAll<HTMLAnchorElement>('a.release')].map(link => link.getAttribute('href'))).toEqual([
-      'https://github.com/Ink230/irongoon/releases/tag/v0.4.19',
-      'https://github.com/Ink230/irongoon/releases/tag/irongoon-rb3',
-      'https://github.com/Ink230/irongoon/releases/tag/irongoon-latest',
+      'https://github.com/Ink230/irongoon/releases/tag/v0.4.20',
+      'https://github.com/Ink230/irongoon/releases/tag/v0.5.1',
       'https://github.com/Ink230/irongoon/releases/tag/irongoon-future',
     ]);
     expect(irongoon.querySelector('.identity .compatibility').textContent).toBe('RB3');
@@ -243,7 +242,7 @@ describe('mod collection controls', () => {
     expect(lloyd.querySelector('.author a')?.getAttribute('href')).toBe('https://github.com/Zychronix');
     expect(lloyd.querySelector('.author a')?.textContent).toBe('Zychronix');
     expect(lloyd.querySelector('.identity .compatibility')?.textContent).toBe('RB3');
-    expect(lloyd.querySelector('a.release')?.textContent).toContain('RB3 · v1.0.2');
+    expect(lloyd.querySelector('a.release')?.textContent).toContain('RB3 v1.0.2');
     expect(lloyd.querySelector('a.release')?.getAttribute('href')).toBe('https://github.com/Zychronix/lloyd_mod/releases/tag/v1.0.2');
     expect(lloyd.querySelector('.info-links a')?.getAttribute('href')).toBe('https://github.com/Zychronix/lloyd_mod');
     for (const [id, infoUrl, releaseUrl] of [
@@ -259,7 +258,7 @@ describe('mod collection controls', () => {
     expect(page.querySelector('#mod-no-stats').closest('article').querySelector('a.release')?.textContent).toContain('v1.1');
     const dragoonModifier = page.querySelector('#mod-dragoon-modifier').closest('article');
     expect(dragoonModifier.querySelector('a.release')?.getAttribute('href')).toBe('https://github.com/Legend-of-Dragoon-Modding/sc-dragoon-modifier/releases/tag/v2.4.1');
-    expect(dragoonModifier.querySelector('a.release')?.textContent).toContain('RB3 · v2.4.1');
+    expect(dragoonModifier.querySelector('a.release')?.textContent).toContain('RB3 v2.4.1');
   });
 
   it('supports keyboard selection, Escape, and outside clicks in the styled filters', async () => {

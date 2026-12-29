@@ -22,6 +22,14 @@ describe('live mod releases', () => {
     vi.unstubAllGlobals();
   });
 
+  it('keeps the three Irongoon targets when GitHub returns the official SC release', () => {
+    const updated = applyLatestRelease(irongoon, { ...newRelease, tag_name: 'v0.5.1', html_url: irongoon.releases[1].url });
+    expect(updated.releases.map(r => [r.compatibility, r.version])).toEqual([
+      ['RB3', '0.4.20'], ['Latest SC', '0.5.1'], ['Future', '0.6.0'],
+    ]);
+    expect(updated.releaseNote).toBeUndefined();
+  });
+
   it('restores saved release data before fetching and retains it when fresh checks fail', async () => {
     localStorage.setItem(MOD_RELEASE_CACHE_KEY, JSON.stringify({
       irongoon: { baseUrl: irongoon.releases[0].url, baseVersion: irongoon.releases[0].version, release: newRelease },
@@ -40,7 +48,7 @@ describe('live mod releases', () => {
       ? new Response(JSON.stringify(newRelease)) : new Response('', { status: 404 })));
     const saved = JSON.parse(localStorage.getItem(MOD_RELEASE_CACHE_KEY));
     expect(saved.irongoon.release.tag_name).toBe('v0.4.21');
-    expect(saved.irongoon.baseVersion).toBe('0.4.19');
+    expect(saved.irongoon.baseVersion).toBe('0.4.20');
     const reloaded = new ModReleasesService();
     expect(reloaded.catalog().find(mod => mod.id === 'irongoon').releases[0].url).toBe(newRelease.html_url);
   });
@@ -101,9 +109,8 @@ describe('live mod releases', () => {
     const updated = service.catalog().find(mod => mod.id === 'irongoon');
     expect(updated.releases[0]).toEqual({ version: '0.4.21', compatibility: 'RB3', url: newRelease.html_url });
     expect(updated.releases.slice(1)).toEqual(irongoon.releases.slice(1));
-    expect(updated.releaseNote).not.toContain('v0.4.19');
-    expect(updated.releaseNote).toContain('v0.6.0 requires');
-    expect(irongoon.releases[0].version).toBe('0.4.19');
+    expect(updated.releaseNote).toBeUndefined();
+    expect(irongoon.releases[0].version).toBe('0.4.20');
     const callCount = fetchRelease.mock.calls.length;
     await service.refresh(fetchRelease);
     expect(fetchRelease).toHaveBeenCalledTimes(callCount);
@@ -147,9 +154,10 @@ describe('live mod releases', () => {
   });
 
   it('does not carry RB3 compatibility onto a new release without an affirmative declaration', () => {
-    const unknown = applyLatestRelease(irongoon, { ...newRelease, name: 'v0.4.21', body: '' });
+    const mod = MOD_CATALOG.find(entry => entry.id === 'lloyd');
+    const unknown = applyLatestRelease(mod, { ...newRelease, html_url: mod.infoUrl + '/releases/tag/v0.4.21', name: 'v0.4.21', body: '' });
     expect(unknown.releases[0].compatibility).toBe('Check compatibility');
-    const incompatible = applyLatestRelease(irongoon, { ...newRelease, name: 'v0.4.21', body: 'Not compatible with RB3.' });
+    const incompatible = applyLatestRelease(mod, { ...newRelease, html_url: mod.infoUrl + '/releases/tag/v0.4.21', name: 'v0.4.21', body: 'Not compatible with RB3.' });
     expect(incompatible.releases[0].compatibility).toBe('Check compatibility');
     const tools = MOD_CATALOG.find(mod => mod.id === 'assets-manager');
     expect(applyLatestRelease(tools, { ...newRelease, tag_name: 'v0.3', html_url: tools.infoUrl + '/releases/tag/v0.3' }).releases[0].compatibility).toBeUndefined();

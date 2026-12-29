@@ -46,7 +46,7 @@
           @for (release of visibleReleases(); track release.url) {
             @if (release.url; as releaseUrl) {
               <a class="release" [href]="releaseUrl" target="_blank" rel="noopener noreferrer" [attr.aria-label]="mod().name + ' ' + (release.compatibility || 'download') + ' ' + (release.version || '')">
-                {{ release.compatibility || 'Download' }}@if (release.version) { · v{{ release.version }} } <span aria-hidden="true">↗</span>
+                {{ release.compatibility || 'Download' }}@if (release.version) { v{{ release.version }} } <span aria-hidden="true">↗</span>
               </a>
             } @else {
               <span class="release unavailable" role="link" aria-disabled="true">{{ release.compatibility || 'Download' }} • unknown</span>
@@ -56,7 +56,7 @@
       }
       @if (mod().inDevelopment) { <p class="release-note">In development · Not released</p> }
       @if (mod().releaseNote || downloadPending()) {
-        <p class="release-note">{{ mod().releaseNote ? mod().releaseNote + ' ' : '' }}@if (downloadPending()) { <span>This release is not available in the combined ZIP yet. Use its release link to download it separately.</span> }</p>
+        <p class="release-note">{{ mod().releaseNote ? mod().releaseNote + ' ' : '' }}@if (downloadPending()) { <span>Separate download only.</span> }</p>
       }
       <div class="info-links">
         @if (mod().infoUrl; as infoUrl) {

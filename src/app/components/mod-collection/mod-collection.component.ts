@@ -45,7 +45,7 @@ export class ModCollectionComponent {
   readonly extractionImageIndex = signal(0);
   readonly extractionImage = computed(() => this.extractionImages[this.extractionImageIndex()]);
   readonly modDownload = modDownload;
-  readonly versions: readonly ScCompatibility[] = ['Latest SC', 'RB3', 'Special build', 'Check compatibility'];
+  readonly versions: readonly ScCompatibility[] = ['Latest SC', 'RB3', 'Future', 'Check compatibility'];
   readonly versionOptions = [{ value: '', label: 'All versions' }, ...this.versions.map(value => ({ value, label: value }))];
   readonly sortOptions = [{ value: 'featured', label: 'Featured' }, { value: 'name', label: 'Name A–Z' }, { value: 'author', label: 'Author A–Z' }];
   readonly filtered = computed(() => filterMods(this.catalog(), this.query(), this.version(), this.sort()));

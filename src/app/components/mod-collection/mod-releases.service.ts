@@ -60,17 +60,20 @@ export function applyLatestRelease(mod: ModListing, value: unknown): ModListing 
     compatibility: mod.section === 'tools' ? undefined : known?.compatibility || mod.latestReleaseCompatibility || (explicitRb3 ? 'RB3' : 'Check compatibility'),
   };
   const previous = mod.releases[0];
-  const remaining = mod.releases.filter(item => item.url !== latest.url && (
-    (mod.id === 'irongoon' && item.url?.includes('/releases/tag/irongoon-')) || item.compatibility === 'Special build' || latest.compatibility === 'Special build'));
-  // Keep notes about separately maintained special builds, without carrying an
-  // old primary version's compatibility claim onto the newly published release
-  // unless the catalog explicitly certifies compatibility for future releases.
+  // Each Irongoon minor version targets a different engine. Replace only its matching slot.
+  if (mod.id === 'irongoon') {
+    const line = version?.match(/^0\.[45]\./)?.[0];
+    if (!line) return mod;
+    return { ...mod, releases: mod.releases.map(item => item.version?.startsWith(line)
+      ? { ...item, version, url: latest.url } : item) };
+  }
+  // Drop compatibility notes tied to the previous primary release.
   const preservedNote = mod.releaseNote?.split(/(?<=[.!?])\s+/).filter(sentence => !previous?.version || !sentence.includes(`v${previous.version}`)).join(' ');
   const compatibilityNote = latest.compatibility === 'Check compatibility' ? 'Check the latest release notes for SC compatibility.' : '';
   return {
     ...mod,
     inDevelopment: false,
-    releases: [latest, ...remaining],
+    releases: [latest],
     releaseNote: [compatibilityNote, preservedNote].filter(Boolean).join(' ') || undefined,
   };
 }

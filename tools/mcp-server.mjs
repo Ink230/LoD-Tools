@@ -18,7 +18,7 @@ serveStdio(() => {
   const server = new McpServer({ name: 'dragoonmods', version: '1.0.0' });
   server.registerTool('search_mods', {
     description: 'Search this checkout’s curated mod snapshot. Versions are build-time data, not fresh GitHub checks.',
-    inputSchema: z.object({ query, version: z.enum(['RB3', 'Latest SC', 'Special build', 'Check compatibility']).optional(), ...pagination }).strict(), annotations,
+    inputSchema: z.object({ query, version: z.enum(['RB3', 'Latest SC', 'Future', 'Check compatibility']).optional(), ...pagination }).strict(), annotations,
   }, async ({ query, version, offset, limit }) => {
     const rows = catalog.mods.filter(mod => matches([mod.name, mod.authors.map(author => author.name), mod.description, mod.tags], query)
       && (!version || mod.releases.some(release => release.compatibility === version)

@@ -20,13 +20,13 @@ export class BrowserAgentService {
     const dispose = registerBrowserTools(this.document, [
       {
         name: 'search_mods', description: 'Search current session mods, release URLs, compatibility and ZIP eligibility. Includes saved and freshly checked versions.',
-        inputSchema: { type: 'object', properties: { query: { type: 'string', maxLength: 200 }, version: { type: 'string', enum: ['', 'RB3', 'Latest SC', 'Special build', 'Check compatibility'] } }, additionalProperties: false },
+        inputSchema: { type: 'object', properties: { query: { type: 'string', maxLength: 200 }, version: { type: 'string', enum: ['', 'RB3', 'Latest SC', 'Future', 'Check compatibility'] } }, additionalProperties: false },
         annotations: { readOnlyHint: true, untrustedContentHint: true },
         execute: async input => {
           const args = toolInput(input, ['query', 'version']);
           const query = toolString(args['query']);
           const version = toolString(args['version']);
-          if (!['', 'RB3', 'Latest SC', 'Special build', 'Check compatibility'].includes(version)) throw new Error('Unknown compatibility filter');
+          if (!['', 'RB3', 'Latest SC', 'Future', 'Check compatibility'].includes(version)) throw new Error('Unknown compatibility filter');
           // Keep catalog and ZIP code out of the initial bundle on editor pages.
           const [{ ModReleasesService }, { filterMods }, { modDownload }] = await Promise.all([
             import('../components/mod-collection/mod-releases.service'),
