@@ -15,7 +15,7 @@ import { FastRouterLinkDirective } from 'src/app/directives/fast-router-link.dir
   `,
   styles: `
     :host { display: block; }
-    nav { display: flex; justify-content: flex-start; gap: 16px; white-space: nowrap; text-align: left; font: 12px system-ui; }
+    nav { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 6px 16px; white-space: nowrap; text-align: left; font: 12px system-ui; }
     a { color: #a6cc96; text-decoration: none; }
     a:hover, a:focus-visible { color: #d2efc6; text-decoration: underline; text-underline-offset: 3px; }
   `,
