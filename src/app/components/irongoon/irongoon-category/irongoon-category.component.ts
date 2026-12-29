@@ -14,6 +14,9 @@ export class IrongoonCategoryComponent {
   selectedTab = input<number>(0);
 
   getCategory() {
-    return this.irongoonService.optionCategories[this.selectedTab()]?.columns;
+    return this.irongoonService.optionCategories[this.selectedTab()].columns.map(column => ({
+      ...column,
+      settings: column.settings.filter(setting => setting.options.some(option => this.irongoonService.supports(option))),
+    })).filter(column => column.settings.length);
   }
 }

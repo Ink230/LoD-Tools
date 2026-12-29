@@ -1,3 +1,4 @@
+import { battleCategory, type BuildTarget, supportsSetting } from './irongoon-battle';
 import { Injectable, signal, inject } from '@angular/core';
 import { Observable, Subject } from 'rxjs';
 import { IrongoonComponent } from '../components/irongoon/irongoon.component';
@@ -2038,7 +2039,19 @@ export class IrongoonService {
         },
       ],
     },
+    battleCategory(),
   ];
+
+  readonly target = signal<BuildTarget>('latest');
+
+  setTarget(target: BuildTarget) {
+    this.target.set(target);
+    this.sendOptionUpdate();
+  }
+
+  supports(option: IrongoonOption) {
+    return supportsSetting(this.target(), option.descriptor ?? '');
+  }
 
   public toggleTooltips = signal(true);
 
@@ -2084,6 +2097,7 @@ export class IrongoonService {
   }
 
   isOptionVisible(option: IrongoonOption) {
+    if (!this.supports(option)) return false;
     if (!option.dependsOn) return true;
 
     const owner = this.optionCategories
@@ -2117,7 +2131,7 @@ export class IrongoonService {
       category.columns.forEach((column) => {
         column.settings.forEach((setting) => {
           setting.options.forEach((option) => {
-            if (option.disabled) return;
+            if (option.disabled || !this.supports(option)) return;
             if (option.descriptor?.startsWith('addition') && option.inputType !== IrongoonInputs.Dropdown) return;
 
             switch (option.inputType) {
@@ -2133,7 +2147,7 @@ export class IrongoonService {
               case IrongoonInputs.Number: {
                 if (option.descriptor?.includes('Defense')) break;
 
-                const [lower, upper] = this.getRandomNumberBounds(option.descriptor);
+                const [lower, upper] = option.percentage ? [0, 100] : option.maximum ? [0, 10] : this.getRandomNumberBounds(option.descriptor);
                 option.value = this.getRandomInt(lower, upper);
                 break;
               }
@@ -2175,6 +2189,7 @@ export class IrongoonService {
 
   resetOptionCategories() {
     this.optionCategories = JSON.parse(JSON.stringify(this.baseOptionCategories));
+    this.initializeTooltips();
     this.numberInputUpperBound = 250;
     this.numberInputLowerBound = 30;
     this.sendOptionUpdate();
@@ -2189,7 +2204,7 @@ export class IrongoonService {
       category.columns.forEach((column) => {
         column.settings.forEach((setting) => {
           setting.options.forEach((option) => {
-            if (option.disabled) return;
+            if (option.disabled || !this.supports(option)) return;
             let result: any;
 
             switch (option.inputType) {
@@ -2200,7 +2215,7 @@ export class IrongoonService {
                 result = option.value == 1 ? 'FALSE' : 'TRUE';
                 break;
               case IrongoonInputs.Number:
-                result = option.value;
+                result = option.maximum === undefined ? option.value : Math.min(option.maximum, Math.max(0, Math.trunc(Number(option.value) || 0)));
                 break;
             }
 
@@ -2241,6 +2256,8 @@ export class IrongoonService {
         'characterNoElement',
         'characterElementOverride',
       ],
+      ...this.optionCategories.find(category => category.name === 'Battle').columns.flatMap(column =>
+        column.settings.map(setting => ['# ' + setting.name, ...setting.options.map(option => option.descriptor)])),
       ['# Party', 'enableAllCharacters', 'battleParty', 'battlePartyOverride', 'battlePartySize', 'battlePartyPool', 'battlePartyDuplicates'],
       ['# Dragoons', 'enableAllDragoons', 'dragoonTotalStatsPerLevel', 'dragoonStatsBounds', 'dragoonTotalStatsDistributionPerLevel', 'dragoonElements', 'dragoonNoElement', 'dragoonSpellUnlocks', 'dragoonSpellRandomizationPool', 'dragoonSpellStats', 'dragoonSpellRandomizePower', 'dragoonSpellPowerLowerPercentBound', 'dragoonSpellPowerUpperPercentBound', 'dragoonSpellMpCosts', 'dragoonSpellMpCostLowerBound', 'dragoonSpellMpCostUpperBound', 'dragoonSpellRandomizeAccuracy', 'dragoonSpellAccuracyLowerBound', 'dragoonSpellAccuracyUpperBound', 'dragoonSpellRandomizeStatusChance', 'dragoonSpellStatusChanceLowerBound', 'dragoonSpellStatusChanceUpperBound', 'dragoonSpellElements', 'dragoonSpellNoElement', 'dragoonSpellEffects', 'dragoonSpellAllowDamage', 'dragoonSpellAllowHealHp', 'dragoonSpellAllowRestoreMp', 'dragoonSpellAllowRestoreSp', 'dragoonSpellAllowRevive', 'dragoonSpellAllowCleanse', 'dragoonSpellAllowDrainHp', 'dragoonSpellAllowDrainMp', 'dragoonSpellAllowDrainSp', 'dragoonSpellAllowStatus', 'dragoonSpellAllowBuff', 'dragoonSpellAllowDebuff', 'dragoonSpellAllowRegenHp', 'dragoonSpellAllowRegenMp', 'dragoonSpellAllowRegenSp', 'dragoonElementOverride'],
       [
@@ -2324,8 +2341,10 @@ export class IrongoonService {
     const configList: IrongoonConfigOption[] = [];
 
     configLayout.forEach(([header, ...keys]) => {
-      configList.push({ name: header, value: `` });
-      keys.forEach((key) => configList.push({ name: `${key}:`, value: configValues.get(key) }));
+      const included = keys.filter(key => supportsSetting(this.target(), key));
+      if (!included.length) return;
+      configList.push({ name: header, value: '' });
+      included.forEach((key) => configList.push({ name: `${key}:`, value: configValues.get(key) }));
     });
 
     return configList;

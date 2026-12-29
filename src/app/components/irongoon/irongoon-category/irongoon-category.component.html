@@ -4,6 +4,9 @@
       @for (setting of column.settings; track setting.id) {
         <div class="option-category">
           <div class="option-category-title">{{ setting.name }}</div>
+          @if (setting.name === 'Command Restrictions') {
+            <p class="command-help">Check commands to include. Each percentage is the chance to disable that command. Stock ignores these rolls.</p>
+          }
           @for (option of setting.options; track option.name) {
             <div class="option">
               <app-irongoon-forms [option]="option"></app-irongoon-forms>

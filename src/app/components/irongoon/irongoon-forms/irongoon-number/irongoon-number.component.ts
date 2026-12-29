@@ -21,7 +21,21 @@ export class IrongoonNumberComponent {
     inputElement.select();
   }
 
+  private lastChance = 25;
+
+  toggleChance(checked: boolean) {
+    const option = this.option();
+    if (option.value > 0) this.lastChance = option.value;
+    option.value = checked ? this.lastChance : 0;
+    this.updateOption();
+  }
+
   updateOption() {
+    const option = this.option();
+    if (option.maximum !== undefined) {
+      option.value = Math.min(option.maximum, Math.max(0, Math.trunc(Number(option.value) || 0)));
+      if (option.percentage && option.value > 0) this.lastChance = option.value;
+    }
     this.irongoonService.sendOptionUpdate();
   }
 

@@ -60,3 +60,13 @@
     min-height: 350px;
   }
 }
+
+.command-help {
+  font-size: 0.88rem;
+  line-height: 1.4;
+  margin: 0 0 0.75rem;
+}
+
+.option app-irongoon-forms {
+  width: 100%;
+}

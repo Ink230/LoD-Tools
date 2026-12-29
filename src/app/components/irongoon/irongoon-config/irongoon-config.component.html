@@ -9,7 +9,7 @@
         <label for="lower" class="label">Lower</label>
         <input type="text" [(ngModel)]="inputLowerBound" (ngModelChange)="updateLowerBound($event)" (focus)="onFocusHighlightText(inputFieldLower)" #inputFieldLower NumericInput id="lower" />
       </div>
-      <div class="label" title="Irongoon main.future with Severed Chains main.spike-testing">v0.5.1 Future</div>
+      <div class="label">{{ target() === 'future' ? 'v0.6.0 Future' : target() === 'latest' ? 'v0.5.1 SC main' : 'v0.4.20 RB3' }}</div>
     </div>
     <div class="copyButton" (click)="copyConfigOutputToClipboard()">
       <img src="assets/copy-icon.svg" alt="Copy Text" />

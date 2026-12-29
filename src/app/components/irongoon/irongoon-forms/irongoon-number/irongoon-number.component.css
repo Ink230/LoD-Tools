@@ -13,3 +13,16 @@ label {
   margin-bottom: 0.25rem;
   margin-left: 0.1rem;
 }
+
+.chance {
+  display: grid;
+  grid-template-columns: auto 1fr 3.5rem auto;
+  align-items: center;
+  gap: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.chance .text-input {
+  width: 100%;
+  text-align: right;
+}

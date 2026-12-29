@@ -1,7 +1,11 @@
-<div class="text-input-container">
-  <label for="option().name" (mouseenter)="toggleTooltips() && isActiveTooltip.set(true)">{{ option().name }}</label>
+<div class="text-input-container" [class.chance]="option().percentage">
+  @if (option().percentage) {
+    <input type="checkbox" #include [attr.aria-label]="'Include ' + option().name" [checked]="option().value > 0" (change)="toggleChance(include.checked)" />
+  }
+  <label [for]="option().descriptor" (mouseenter)="toggleTooltips() && isActiveTooltip.set(true)">{{ option().name }}</label>
   @if (isActiveTooltip() && toggleTooltips()) {
     <app-irongoon-form-tooltip [tooltip]="option().tooltip" [title]="option().name" (mouseleave)="isActiveTooltip.set(false)"></app-irongoon-form-tooltip>
   }
-  <input type="text" id="option().name" [(ngModel)]="option().value" maxlength="3" class="text-input" (focus)="onFocusHighlightText(inputField)" (blur)="updateOption()" #inputField NumericInput />
+  <input type="text" [id]="option().descriptor" [(ngModel)]="option().value" [attr.maxlength]="option().maximum && !option().percentage ? 10 : 3" class="text-input" (focus)="onFocusHighlightText(inputField)" (blur)="updateOption()" #inputField NumericInput />
+  @if (option().percentage) { <span>%</span> }
 </div>

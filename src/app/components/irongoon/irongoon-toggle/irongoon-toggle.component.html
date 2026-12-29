@@ -1,4 +1,11 @@
-<div style="width: 100%; display: flex; justify-content: flex-end">
+<div class="builder-toolbar">
+  <label>Build for
+    <select #target [value]="irongoonService.target()" (change)="irongoonService.setTarget(target.value === 'rb3' ? 'rb3' : target.value === 'future' ? 'future' : 'latest')">
+      <option value="latest">0.5.1 - SC main</option>
+      <option value="future">0.6.0 Future · spike</option>
+      <option value="rb3">0.4.20 · RB3</option>
+    </select>
+  </label>
   <label class="checkbox-label flex checkbox-flex">
     <input type="checkbox" [checked]="toggleSubject.getValue()" (change)="onStreamChange($event)" />
     <div class="checkbox-inner-label">Tooltips</div>

@@ -54,6 +54,8 @@ export interface IrongoonOption {
   dataList?: DropdownOption[];
   inputType: IrongoonInputs;
   disabled?: boolean;
+  percentage?: boolean;
+  maximum?: number;
   descriptor?: string;
   tooltip?: string;
   dependsOn?: {

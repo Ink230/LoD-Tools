@@ -15,6 +15,7 @@ import { IrongoonService } from 'src/app/services/irongoon.service';
 })
 export class IrongoonConfigComponent implements OnInit, OnDestroy {
   private irongoonService = inject(IrongoonService);
+  readonly target = this.irongoonService.target;
   private clipboardService = inject(ClipboardService);
 
   configOutputElement = viewChild<ElementRef>('configOutputElement');
@@ -37,7 +38,7 @@ export class IrongoonConfigComponent implements OnInit, OnDestroy {
   }
 
   copyConfigOutputToClipboard() {
-    this.clipboardService.copyFromContent(this.configOutputElement().nativeElement.innerText.toString().replace(/:\n/g, ': '));
+    this.clipboardService.copyFromContent(this.configList().map(row => this.isHeader(row.name) ? row.name : `${row.name} ${row.value}`).join('\n'));
   }
 
   getConfigList() {
